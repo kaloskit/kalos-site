@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personal Trainer in Richmond, BC | KALOS Personal Training Studio</title>
-<meta name="description" content="KALOS is a private personal training studio in Richmond, BC. One-on-one coaching for physique transformation at 12060 Vulcan Way. Book a free consultation.">
+<meta name="description" content="Private one-on-one personal training in Richmond, BC for clients from Vancouver, Burnaby, and Metro Vancouver. Studio at 12060 Vulcan Way.">
 <link rel="canonical" href="https://kalospt.ca/">
 <meta property="og:title" content="Personal Trainer in Richmond, BC | KALOS Personal Training Studio">
-<meta property="og:description" content="KALOS is a private personal training studio in Richmond, BC. One-on-one coaching for physique transformation at 12060 Vulcan Way. Book a free consultation.">
+<meta property="og:description" content="Private one-on-one personal training in Richmond, BC for clients from Vancouver, Burnaby, and Metro Vancouver. Studio at 12060 Vulcan Way.">
 <meta property="og:locale" content="en_CA">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kalospt.ca/">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="KALOS: physique transformation, engineered. Personal training studio in Richmond, BC.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Personal Trainer in Richmond, BC | KALOS Personal Training Studio">
-<meta name="twitter:description" content="KALOS is a private personal training studio in Richmond, BC. One-on-one coaching for physique transformation at 12060 Vulcan Way. Book a free consultation.">
+<meta name="twitter:description" content="Private one-on-one personal training in Richmond, BC for clients from Vancouver, Burnaby, and Metro Vancouver. Studio at 12060 Vulcan Way.">
 <meta name="twitter:image" content="https://kalospt.ca/og.png">
 <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/photos/slide01-800.avif 800w, /assets/photos/slide01-1600.avif 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +36,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ExerciseGym",
+      "@type": ["HealthClub", "ExerciseGym"],
       "@id": "https://kalospt.ca/#gym",
       "name": "KALOS Personal Training Studio",
       "alternateName": [
@@ -52,7 +52,7 @@
         "https://kalospt.ca/assets/photos/facility-render.jpg"
       ],
       "logo": "https://kalospt.ca/assets/brand/logo.png",
-      "description": "Private one-on-one personal training studio in Richmond, BC, focused on physique transformation. Every coach builds programs on the same proven framework and standards, and every session is tracked in the KALOS app.",
+      "description": "Private one-on-one personal training studio in Richmond, BC, for clients from Vancouver, Burnaby, and across Metro Vancouver. Every coach builds programs on the same proven framework and standards, and every session is tracked in the KALOS app.",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "12060 Vulcan Way",
@@ -60,6 +60,11 @@
         "addressRegion": "BC",
         "postalCode": "V6V 1J8",
         "addressCountry": "CA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.1935548,
+        "longitude": -123.0903157
       },
       "hasMap": "https://maps.apple.com/place?auid=10405675991872648894",
       "openingHoursSpecification": [
@@ -80,14 +85,40 @@
       ],
       "priceRange": "$$$",
       "currenciesAccepted": "CAD",
-      "areaServed": {
-        "@type": "City",
-        "name": "Richmond",
-        "containedInPlace": {
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Richmond",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "British Columbia"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Vancouver",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "British Columbia"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Burnaby",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "British Columbia"
+          }
+        },
+        {
           "@type": "AdministrativeArea",
-          "name": "British Columbia"
+          "name": "Metro Vancouver",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "British Columbia"
+          }
         }
-      },
+      ],
       "employee": [
         {
           "@id": "https://kalospt.ca/#matt-law"
@@ -200,7 +231,6 @@
         <a href="method/" class="nav-link">Method</a>
         <a href="packages/" class="nav-link">Packages</a>
         <a href="team/" class="nav-link">Team</a>
-        <a href="results/" class="nav-link">Results</a>
         <a href="contact/" class="nav-link">Contact</a>
       </div>
       <a href="https://app.kalospt.ca/consultation" class="nav-cta">Book a consultation</a>
@@ -220,7 +250,9 @@
         <p class="slide-desc">
           Private, one-on-one coaching with one focus: changing how your body looks. Every coach designs your program
           on the same proven framework and standards, and our software tracks every rep, so you can see your
-          progress instead of hoping for it.
+          progress instead of hoping for it. The studio is in the Bridgeport area of Richmond,
+          about 2.6 km from Bridgeport Station on the Canada Line, and we coach clients from
+          Vancouver, Burnaby, and across Metro Vancouver.
         </p>
         <a href="about/" class="slide-link">What makes KALOS different</a>
       </div>
@@ -325,7 +357,7 @@
           What we sell is a documented transformation, not a stack of workouts. Every rep, weigh-in, and
           progress photo is tracked in the system, so the proof is in the data.
         </p>
-        <a href="results/" class="slide-link">See the results</a>
+        <a href="method/" class="slide-link">How progress is tracked</a>
       </div>
       <div class="slide-visual">
         <picture><source type="image/avif" srcset="/assets/photos/slide03-800.avif 800w, /assets/photos/slide03-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="/assets/photos/slide03-800.webp 800w, /assets/photos/slide03-1600.webp 1600w" sizes="100vw"><img width="1920" height="1080" loading="lazy" decoding="async" src="/assets/photos/slide03.jpg" alt="A KALOS coach working one-on-one with a client" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 20%;"></picture>
@@ -353,7 +385,7 @@
         KALOS isn't a gym you wander into and figure out alone. It's a private studio with a coach in your
         corner and one job: transforming how your body looks. You train one-on-one, by appointment, on a plan
         built for your goal and ready before you walk in. Every set is tracked, so the work you put in turns into
-        progress you can watch add up.
+        progress you can watch add up. Clients come from Richmond, Vancouver, Burnaby, and across Metro Vancouver.
       </p>
       <div class="facts">
         <div class="fact reveal">
@@ -465,15 +497,17 @@
       <p class="packages-note reveal">Prices in CAD, before 5% GST. Sessions valid 180 days on Starter and Momentum, 365 days on larger packages · payment plans available on larger packages.</p>
       <p style="margin-top:28px;" class="reveal"><a href="packages/" class="step-link">Everything that's included, tier by tier</a></p>
       <p style="margin-top:16px;" class="reveal"><a href="personal-trainer-richmond-bc/" class="step-link">Personal training in Richmond, BC: the short version</a></p>
+      <p style="margin-top:16px;" class="reveal"><a href="vancouver-personal-trainer/" class="step-link">Personal training for Vancouver and Metro Vancouver</a></p>
     </div>
   </section>
 
   <!-- ── CTA ── -->
   <section class="cta-section">
     <div class="steel-rule steel-rule--short steel-rule--center reveal" style="margin-bottom: 48px;"></div>
-    <p class="cta-location reveal">12060 Vulcan Way · Richmond, BC</p>
+    <p class="cta-location reveal">12060 Vulcan Way · Bridgeport, Richmond, BC</p>
     <h2 class="cta-date reveal reveal-delay-1">Start with a free consultation</h2>
     <p class="cta-sub reveal reveal-delay-2">
+      The studio is about 2.6 km from Bridgeport Station on the Canada Line.
       Book a free consultation and a coach will follow up, or call us at
       <a href="tel:+17789499944" style="color:inherit;">(778) 949-9944</a>.
     </p>
@@ -490,7 +524,7 @@
         <div>
           <p class="footer-wordmark"><span class="wm" aria-hidden="true"></span><span class="sr-only">KALOS</span></p>
           <p class="footer-desc">
-            Private, one-on-one coaching for physique transformation in Richmond, BC. Every coach builds
+            Private, one-on-one coaching for physique transformation in Richmond, BC, for clients from Vancouver, Burnaby, and across Metro Vancouver. Every coach builds
             programs on the same proven framework and standards, and every session is tracked.
           </p>
           <address class="footer-nap">
@@ -508,10 +542,10 @@
           <a href="method/" class="footer-link">Method</a>
           <a href="packages/" class="footer-link">Packages</a>
           <a href="team/" class="footer-link">Team</a>
-          <a href="results/" class="footer-link">Results</a>
           <a href="how-it-works/" class="footer-link">How It Works</a>
           <a href="faq/" class="footer-link">FAQ</a>
           <a href="personal-trainer-richmond-bc/" class="footer-link">Personal Training in Richmond</a>
+          <a href="vancouver-personal-trainer/" class="footer-link">Personal Training for Vancouver</a>
         </div>
         <div>
           <p class="footer-col-title">Get started</p>
@@ -524,6 +558,7 @@
           <a href="mailto:hello@kalospt.ca" class="footer-link">hello@kalospt.ca</a>
           <a href="tel:+17789499944" class="footer-link">(778) 949-9944</a>
           <a href="https://maps.apple.com/place?auid=10405675991872648894" target="_blank" rel="noopener" class="footer-link">Apple Maps</a>
+          <a href="https://maps.google.com/?q=12060+Vulcan+Way,+Richmond,+BC+V6V+1J8" target="_blank" rel="noopener" class="footer-link">Google Maps</a>
           <a href="https://www.instagram.com/kalos.pt/" target="_blank" rel="noopener" class="footer-link">Instagram</a>
           <a href="https://www.youtube.com/@kalospt" target="_blank" rel="noopener" class="footer-link">YouTube</a>
         </div>
