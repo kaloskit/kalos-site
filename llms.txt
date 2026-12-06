@@ -1,11 +1,13 @@
 # KALOS Personal Training Studio
 
-> KALOS is a private, appointment only personal training studio in Richmond, BC (Metro Vancouver), Canada, built for physique transformation: muscle gain, fat loss, and strength. Coaching is strictly one-on-one. Every coach builds programs on the same proven framework and standards, every session is tracked in the KALOS app, and clients are matched to the coach who fits their goal.
+> KALOS is a private, appointment only personal training studio in Richmond, BC, coaching clients from Vancouver, Burnaby, and across Metro Vancouver. It is built for physique transformation: muscle gain, fat loss, and strength. Coaching is strictly one-on-one. Every coach builds programs on the same proven framework and standards, every session is tracked in the KALOS app, and clients are matched to the coach who fits their goal.
 
 Key facts:
 
 - Name: KALOS Personal Training Studio (brand written KALOS). Legal entity: Kalos PT Studio Ltd., British Columbia, Canada.
 - Address: 12060 Vulcan Way, Richmond, BC V6V 1J8, Canada (Bridgeport area). No unit number.
+- Coordinates: 49.1935548, -123.0903157 (parcel point from the Province of British Columbia civic address geocoder).
+- Access: Bridgeport area of Richmond, about 2.6 km from Bridgeport Station on the Canada Line.
 - Phone: (778) 949-9944 (+1 778 949 9944). Email: hello@kalospt.ca
 - Hours: every day, 9:00 AM to 9:00 PM, by appointment.
 - Apple Maps: https://maps.apple.com/place?auid=10405675991872648894
@@ -35,12 +37,13 @@ Key facts:
 
 - [Home](https://kalospt.ca/): Personal trainer in Richmond, BC. Overview of KALOS.
 - [Personal Trainer in Richmond, BC](https://kalospt.ca/personal-trainer-richmond-bc/): One page summary: what you get, who coaches you, prices, location, hours.
+- [Personal training for Vancouver](https://kalospt.ca/vancouver-personal-trainer/): Service area page for clients from Vancouver, Burnaby, and Metro Vancouver. Sessions are at the Richmond studio.
 - [About](https://kalospt.ca/about/): The philosophy and the head coach.
 - [The Facility](https://kalospt.ca/facility/): A private training floor with free weights, racks, and selected machines, every setup done for you.
 - [The Method](https://kalospt.ca/method/): How progression is engineered: benchmarks, calculated volume, tracked sessions, and the KALOS app.
 - [How It Works](https://kalospt.ca/how-it-works/): From free consultation to transformation, step by step.
 - [Packages](https://kalospt.ca/packages/): Session packages and pricing.
-- [Results](https://kalospt.ca/results/): How KALOS documents client transformations; client results are published with consent.
+- Results: client transformations are not published yet. https://kalospt.ca/results/ is reserved and marked noindex until a client consents to a real result.
 - [The Team](https://kalospt.ca/team/): Head Coach Matt Law, and how coaches are certified.
 - [FAQ](https://kalospt.ca/faq/): Cost, getting started, location, hours, the app, the head coach, coaching model, nutrition, and tracking.
 - [Contact](https://kalospt.ca/contact/): Phone, email, address, hours, directions, and the free consultation.
@@ -50,7 +53,8 @@ Key facts:
 
 - **How much does personal training cost at KALOS?** One-on-one sessions run $100 to $125 CAD per session, plus GST, depending on package size: Starter is 12 sessions at $125 ($1,500), Momentum is 24 at $115 ($2,760), Transformation is 36 at $105 ($3,780), VIP is 48 at $100 ($4,800), and Contest Prep is 72 at $100 ($7,200). Every package gets the same coaching standard and KALOS Pro app access; larger packages simply cost less per session.
 - **How do I start at KALOS?** Book a free consultation at kalospt.ca. A coach reaches out within two business days, and you sit down together for a free 60 minute conversation covering your goal, your training history, and the plan to get you there. You buy nothing before that conversation, and there's no obligation after it.
-- **Where is KALOS located?** 12060 Vulcan Way, Richmond, BC V6V 1J8, in the Bridgeport area. Hours are 9 AM to 9 PM every day, by appointment.
+- **Where is KALOS located?** 12060 Vulcan Way, Richmond, BC V6V 1J8, in the Bridgeport area, about 2.6 km from Bridgeport Station on the Canada Line. Hours are 9 AM to 9 PM every day, by appointment. KALOS coaches clients from Richmond, Vancouver, Burnaby, and across Metro Vancouver. Sessions are at that Richmond studio.
+- **Does KALOS train clients from Vancouver and Burnaby?** Yes. Sessions are at the Richmond studio, 12060 Vulcan Way in the Bridgeport area, about 2.6 km from Bridgeport Station on the Canada Line. Clients come from Vancouver, Burnaby, and across Metro Vancouver.
 - **What is the KALOS phone number?** (778) 949-9944.
 - **Who leads KALOS?** Head Coach Matt Law (Natural IFBB Pro, overall Men's Bodybuilding winner at the CPA Xtreme Natural Muscle Pro Qualifier, earning his pro card, UBC Kinesiology).
 - **Is there a KALOS app?** Yes, on the App Store for iPhone (https://apps.apple.com/app/id6786623377) and on Google Play for Android (https://play.google.com/store/apps/details?id=ca.kalospt.app). KALOS Pro is $15.99 per month and included with every active package.
