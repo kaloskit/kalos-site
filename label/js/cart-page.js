@@ -1,4 +1,4 @@
-import { loadCatalog, loadConfig, quote, errorCopy } from './api.js';
+import { loadCatalog, loadConfig, quote, errorCopy, sizeOn } from './api.js';
 import { getCart, setQty, removeItem, dropUnknown, getDelivery, setDelivery, getDest, parseVariant } from './cart.js';
 import { h, clear, money } from './dom.js';
 import './site.js';
@@ -10,6 +10,14 @@ const checkoutBtn = $('#checkout-btn');
 let catalog;
 let config;
 let seq = 0;
+// Lines the api refused as unavailable when our availability data did not say so (fetch failed or stale).
+const refused = new Set();
+
+// A line is unavailable when the owner turned off its product or size, or the api just refused it.
+const isOff = (variantId) => {
+  const { productId, size } = parseVariant(variantId);
+  return refused.has(variantId) || !sizeOn(config, productId, size);
+};
 
 function resolve(variantId) {
   const { productId, colourId, size } = parseVariant(variantId);
@@ -30,18 +38,20 @@ function renderLines() {
   for (const it of items) {
     const r = resolve(it.variantId);
     const img = r.c.images[0];
+    const off = isOff(it.variantId);
     linesEl.append(
       h('div', { class: 'line' },
         h('div', { class: 'frame' }, h('img', { src: '/label/' + img.src, alt: '', width: 220, height: 220, loading: 'lazy' })),
         h('div', {},
           h('h3', {}, r.p.name),
           h('p', { class: 'meta' }, `${r.c.name} · ${r.size}`),
+          off && h('p', { class: 'unavail', role: 'status' }, 'No longer available. Remove it to check out.'),
           h('div', { class: 'ctl' }, h('div', { class: 'qty' },
             h('button', { type: 'button', 'aria-label': `Decrease quantity, ${r.p.name} ${r.c.name} ${r.size}`, onclick: () => change(it, it.qty - 1, max) }, '−'),
             h('span', { 'aria-live': 'polite' }, it.qty),
-            h('button', { type: 'button', 'aria-label': `Increase quantity, ${r.p.name} ${r.c.name} ${r.size}`, disabled: it.qty >= max, onclick: () => change(it, it.qty + 1, max) }, '+')),
+            h('button', { type: 'button', 'aria-label': `Increase quantity, ${r.p.name} ${r.c.name} ${r.size}`, disabled: it.qty >= max || off, onclick: () => change(it, it.qty + 1, max) }, '+')),
           h('button', { type: 'button', class: 'linkbtn', onclick: () => { removeItem(it.variantId); refresh(); } }, 'Remove'))),
-        h('div', { class: 'amt' }, money(r.p.price_cents * it.qty))),
+        h('div', { class: 'amt' }, off ? '' : money(r.p.price_cents * it.qty))),
     );
   }
 }
@@ -56,14 +66,18 @@ function row(label, value, cls = '') {
 }
 
 async function renderSummary() {
-  const items = getCart();
+  const all = getCart();
+  const items = all.filter((i) => !isOff(i.variantId));
+  const blocked = items.length !== all.length;
   const method = getDelivery();
-  document.querySelector('.summary').hidden = !items.length;
-  checkoutBtn.setAttribute('aria-disabled', String(!items.length));
-  checkoutBtn.tabIndex = items.length ? 0 : -1;
+  document.querySelector('.summary').hidden = !all.length;
+  const canCheckout = items.length > 0 && !blocked;
+  checkoutBtn.setAttribute('aria-disabled', String(!canCheckout));
+  checkoutBtn.tabIndex = canCheckout ? 0 : -1;
   const mine = ++seq;
   const sums = h('div', { class: 'sums' });
   sumEl.replaceChildren(deliveryBlock(), sums);
+  if (blocked) sums.append(h('p', { class: 'unavail', role: 'status' }, 'Remove the unavailable items to check out.'));
   if (!items.length) return;
   sums.append(row('Subtotal', 'Loading'));
   const dest = getDest();
@@ -73,6 +87,7 @@ async function renderSummary() {
     const q = await quote({ items, delivery: method, country: method === 'ship' && country ? country.code : undefined, region: method === 'ship' && country ? region : undefined });
     if (mine !== seq) return;
     sums.replaceChildren(
+      ...(blocked ? [h('p', { class: 'unavail', role: 'status' }, 'Remove the unavailable items to check out.')] : []),
       row('Subtotal', money(q.subtotal)),
       row('Shipping', q.shipping === 0 ? 'Free' : money(q.shipping)),
       ...(q.taxTbd ? [row('Tax', h('span', { class: 'tbd' }, 'TBD'))] : q.taxLines.map((t) => row(t.name, money(t.cents)))),
@@ -81,7 +96,7 @@ async function renderSummary() {
   } catch (err) {
     if (mine !== seq) return;
     if (err.code === 'unavailable_item' && err.variantId) {
-      removeItem(err.variantId);
+      refused.add(err.variantId);
       refresh();
       return;
     }

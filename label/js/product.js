@@ -1,4 +1,4 @@
-import { loadConfig } from './api.js';
+import { loadConfig, productOn, sizeOn } from './api.js';
 import { addItem } from './cart.js';
 import './site.js';
 
@@ -14,10 +14,31 @@ const status = root.querySelector('[data-status]');
 let colour = (root.querySelector('[data-colour-chip][aria-pressed="true"]') || colourChips[0])?.dataset.colourChip || null;
 let size = null;
 let max = 5;
+let soldOut = false; // disabled in admin: no size, no add to cart
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 899px)');
 const gallery = {};
-loadConfig().then((c) => { max = c.maxQty || 5; }).catch(() => {});
+loadConfig().then((c) => {
+  max = c.maxQty || 5;
+  soldOut = !productOn(c, productId);
+  sizeChips.forEach((b) => {
+    const off = !sizeOn(c, productId, b.dataset.sizeChip);
+    b.disabled = off;
+    b.setAttribute('aria-disabled', String(off));
+    b.title = off ? 'Not available right now' : '';
+    if (off && size === b.dataset.sizeChip) size = null;
+  });
+  if (soldOut) {
+    size = null;
+    sizeChips[0]?.closest('.opt')?.setAttribute('hidden', '');
+    addBtn.hidden = true;
+    bar.hidden = true;
+    status.textContent = 'Not available right now.';
+    status.classList.add('soldout');
+  }
+  paint();
+  paintSticky();
+}).catch(() => {});
 
 function paint() {
   colourChips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colourChip === colour)));
@@ -37,13 +58,13 @@ function paint() {
 colourChips.forEach((b) => b.addEventListener('click', () => {
   const changed = colour !== b.dataset.colourChip;
   colour = b.dataset.colourChip;
-  status.textContent = '';
+  if (!soldOut) status.textContent = '';
   paint();
   if (changed) gallery[colour]?.show(0, true);
 }));
-sizeChips.forEach((b) => b.addEventListener('click', () => { size = b.dataset.sizeChip; status.textContent = ''; paint(); }));
+sizeChips.forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; size = b.dataset.sizeChip; status.textContent = ''; paint(); }));
 function add() {
-  if (!colour || !size) return false;
+  if (!colour || !size || soldOut) return false;
   addItem(productId, `${productId}:${colour}:${size}`, 1, max);
   const a = document.createElement('a');
   a.href = '/label/cart/';
@@ -91,7 +112,7 @@ barBtn.addEventListener('click', () => {
 });
 let mainGone = false;
 function paintSticky() {
-  const on = narrow.matches && mainGone;
+  const on = narrow.matches && mainGone && !soldOut;
   bar.classList.toggle('show', on);
   document.body.classList.toggle('has-sticky', on);
 }

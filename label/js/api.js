@@ -83,6 +83,7 @@ export function loadConfig() {
       pickup: { enabled: Boolean(d.pickup && d.pickup.enabled), label: (d.pickup && d.pickup.label) || 'Pickup', rateCents: (d.pickup && d.pickup.rateCents) || 0 },
       maxQty: d.maxQtyPerLine || 5,
       contactEmail: d.contactEmail || '',
+      availability: d.availability && typeof d.availability === 'object' ? d.availability : null,
     }))
     .catch(async () => {
       const s = await getStatic('shop-config.json');
@@ -93,8 +94,21 @@ export function loadConfig() {
         pickup: { enabled: Boolean(s.pickup.enabled), label: s.pickup.label, rateCents: s.pickup.rate_cents },
         maxQty: s.max_qty_per_line || 5,
         contactEmail: s.contact_email || '',
+        availability: null,
       };
     }));
+}
+
+// Live availability from GET /config (admin on/off + sizes per product). `null` availability
+// (api down, or an older api) means show the catalog as is: the server still enforces.
+// A product missing from the map is treated as available for the same reason.
+export function productOn(config, productId) {
+  const a = config && config.availability && config.availability[productId];
+  return !a || a.enabled !== false;
+}
+export function sizeOn(config, productId, size) {
+  const a = config && config.availability && config.availability[productId];
+  return !a || (a.enabled !== false && Array.isArray(a.sizes) && a.sizes.includes(size));
 }
 
 const lines = (items) => items.map((i) => ({ variantId: i.variantId, qty: i.qty }));

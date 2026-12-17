@@ -1,5 +1,5 @@
-import { loadCatalog, loadConfig, quote, createCheckout, confirmCheckout, confirmDev, errorCopy } from './api.js';
-import { getCart, clearCart, getDelivery, setDelivery, getDest, setDest, parseVariant, dropUnknown, removeItem } from './cart.js';
+import { loadCatalog, loadConfig, quote, createCheckout, confirmCheckout, confirmDev, errorCopy, sizeOn } from './api.js';
+import { getCart, clearCart, getDelivery, setDelivery, getDest, setDest, parseVariant, dropUnknown } from './cart.js';
 import { h, clear, money } from './dom.js';
 import './site.js';
 
@@ -115,9 +115,9 @@ async function renderTotals() {
       row('Total', money(q.total) + (q.taxTbd ? ' + tax' : ''), 'total'));
   } catch (err) {
     if (mine !== seq) return;
-    if (err.code === 'unavailable_item' && err.variantId) {
-      removeItem(err.variantId);
-      location.reload();
+    if (err.code === 'unavailable_item') {
+      // Never drop a line silently: the cart page flags it and blocks checkout.
+      location.replace('/label/cart/');
       return;
     }
     box.replaceChildren(h('p', { class: 'unavail', role: 'status' }, (err.code === 'network' ? 'Totals unavailable, try again.' : errorCopy(err)) + ' '),
@@ -275,6 +275,12 @@ form.addEventListener('submit', async (e) => {
     if (res.error) throw res.error;
     showError(res.msg);
   } catch (err) {
+    if (err.code === 'unavailable_item') {
+      // Refused before any order or payment modal exists. Send them to the cart, where the line is flagged.
+      locked = true;
+      location.replace('/label/cart/');
+      return;
+    }
     if (err.code === 'shop_closed') {
       showClosed();
       return;
@@ -285,11 +291,6 @@ form.addEventListener('submit', async (e) => {
     if (noRetry) {
       locked = true;
       payBtn.textContent = 'Pay';
-      return;
-    }
-    if (err.code === 'unavailable_item' && err.variantId) {
-      removeItem(err.variantId);
-      location.reload();
       return;
     }
   }
@@ -305,7 +306,10 @@ $('country').addEventListener('change', () => { syncRegion(); renderTotals(); })
 try {
   [catalog, config] = await Promise.all([loadCatalog(), loadConfig()]);
   dropUnknown((id) => resolve(id));
-  if (!getCart().length) {
+  // A line the owner has since turned off: the cart page flags it and blocks checkout.
+  if (getCart().some((i) => { const v = parseVariant(i.variantId); return !sizeOn(config, v.productId, v.size); })) {
+    location.replace('/label/cart/');
+  } else if (!getCart().length) {
     $('checkout-main').hidden = true;
     $('empty').hidden = false;
   } else if (!config.fromApi) {
