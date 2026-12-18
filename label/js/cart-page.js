@@ -1,4 +1,4 @@
-import { loadCatalog, loadConfig, quote, errorCopy, sizeOn } from './api.js';
+import { loadCatalog, loadConfig, quote, errorCopy, sizeOn, shippingOn } from './api.js';
 import { getCart, setQty, removeItem, dropUnknown, getDelivery, setDelivery, getDest, parseVariant } from './cart.js';
 import { h, clear, money } from './dom.js';
 import './site.js';
@@ -112,7 +112,7 @@ function deliveryBlock() {
   const labels = config.countries.map((c) => c.label);
   const rate = (c) => (c === 0 ? 'Free' : money(c));
   const shipRate = Math.max(0, ...config.countries.map((c) => c.rateCents));
-  const opts = [['ship', 'Ship to ' + labels.join(' or '), rate(shipRate)]];
+  const opts = shippingOn(config) ? [['ship', 'Ship to ' + labels.join(' or '), rate(shipRate)]] : [];
   if (config.pickup.enabled) opts.push(['pickup', config.pickup.label, rate(config.pickup.rateCents)]);
   return h('div', {},
     h('p', { class: 'label', id: 'dl-label' }, 'Delivery'),
@@ -136,6 +136,7 @@ try {
   [catalog, config] = await Promise.all([loadCatalog(), loadConfig()]);
   dropUnknown((id) => resolve(id));
   if (!config.pickup.enabled && getDelivery() === 'pickup') setDelivery('ship');
+  if (!shippingOn(config) && getDelivery() === 'ship') setDelivery('pickup');
   refresh();
 } catch {
   linesEl.replaceChildren(h('p', { class: 'hint', role: 'status' }, 'The cart could not load, try again.'));

@@ -19,6 +19,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 899px)');
 const gallery = {};
 loadConfig().then((c) => {
+  if (c.shippingEnabled === false && c.pickup.enabled) {
+    const hint = document.getElementById('pick-hint');
+    if (hint) hint.textContent = 'Free studio pickup at checkout.';
+    document.querySelectorAll('details').forEach((d) => {
+      if (d.querySelector('summary')?.textContent === 'Shipping and Returns') {
+        d.querySelector('p').textContent = 'Free studio pickup. Made to order. Ready in 1 to 2 weeks. Shipping is paused right now.';
+      }
+    });
+  }
   max = c.maxQty || 5;
   soldOut = !productOn(c, productId);
   sizeChips.forEach((b) => {

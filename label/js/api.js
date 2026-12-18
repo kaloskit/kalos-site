@@ -35,7 +35,7 @@ const COPY = {
   country_not_supported: 'We do not ship to that country.',
   invalid_region: 'Please choose a valid province or state.',
   pickup_unavailable: 'Pickup is not available right now.',
-  shipping_unavailable: 'Shipping is not available right now.',
+  shipping_unavailable: 'Shipping is paused right now. Studio pickup is available.',
   shop_closed: 'The shop is not open yet.',
   invalid_postal_code: 'Enter a valid postal or ZIP code.',
   incomplete_address: 'Please complete your shipping address.',
@@ -79,6 +79,8 @@ export function loadConfig() {
     .then((d) => ({
       fromApi: true,
       open: Boolean(d.open),
+      // Missing field = enabled (older api). Off: studio pickup only.
+      shippingEnabled: d.shippingEnabled !== false,
       countries: (d.countries || []).map((c) => ({ code: c.code, label: c.label, rateCents: c.rateCents, regions: c.regions || null })),
       pickup: { enabled: Boolean(d.pickup && d.pickup.enabled), label: (d.pickup && d.pickup.label) || 'Pickup', rateCents: (d.pickup && d.pickup.rateCents) || 0 },
       maxQty: d.maxQtyPerLine || 5,
@@ -90,6 +92,7 @@ export function loadConfig() {
       return {
         fromApi: false,
         open: false,
+        shippingEnabled: true,
         countries: Object.entries(s.shipping.countries).map(([code, c]) => ({ code, label: c.label, rateCents: c.rate_cents, regions: null })),
         pickup: { enabled: Boolean(s.pickup.enabled), label: s.pickup.label, rateCents: s.pickup.rate_cents },
         maxQty: s.max_qty_per_line || 5,
@@ -98,6 +101,14 @@ export function loadConfig() {
       };
     }));
 }
+
+export function reloadConfig() {
+  configP = undefined;
+  return loadConfig();
+}
+
+// Shipping is offered unless the api says it is paused AND pickup can take over.
+export const shippingOn = (config) => !config || config.shippingEnabled !== false || !config.pickup.enabled;
 
 // Live availability from GET /config (admin on/off + sizes per product). `null` availability
 // (api down, or an older api) means show the catalog as is: the server still enforces.

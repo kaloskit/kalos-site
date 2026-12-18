@@ -1,4 +1,4 @@
-import { loadCatalog, loadConfig, quote, createCheckout, confirmCheckout, confirmDev, errorCopy, sizeOn } from './api.js';
+import { loadCatalog, loadConfig, quote, createCheckout, confirmCheckout, confirmDev, errorCopy, sizeOn, shippingOn, reloadConfig } from './api.js';
 import { getCart, clearCart, getDelivery, setDelivery, getDest, setDest, parseVariant, dropUnknown } from './cart.js';
 import { h, clear, money } from './dom.js';
 import './site.js';
@@ -60,19 +60,22 @@ function syncRegion() {
 }
 
 function setupDelivery() {
-  const opts = [['ship', 'Ship to ' + config.countries.map((c) => c.label).join(' or ')]];
+  const opts = shippingOn(config) ? [['ship', 'Ship to ' + config.countries.map((c) => c.label).join(' or ')]] : [];
   if (config.pickup.enabled) opts.push(['pickup', config.pickup.label]);
-  const saved = opts.some(([v]) => v === getDelivery()) ? getDelivery() : 'ship';
+  // A saved 'ship' choice silently becomes pickup while shipping is paused.
+  const saved = opts.some(([v]) => v === getDelivery()) ? getDelivery() : opts[0][0];
+  setDelivery(saved);
   const box = $('delivery-opts');
   box.replaceChildren(...opts.map(([v, t]) =>
     h('label', { class: 'dl' + (saved === v ? ' sel' : '') },
       h('input', { type: 'radio', name: 'delivery', value: v, checked: saved === v }), h('span', {}, t), h('span', {}, 'Free'))));
-  box.addEventListener('change', () => {
+  if (!box.dataset.bound) box.addEventListener('change', () => {
     setDelivery(method());
     box.querySelectorAll('.dl').forEach((l) => l.classList.toggle('sel', l.querySelector('input').checked));
     paintDelivery();
     renderTotals();
   });
+  box.dataset.bound = '1';
   paintDelivery();
 }
 
@@ -236,6 +239,17 @@ function openPayment(order) {
   });
 }
 
+async function refreshShipping() {
+  try {
+    config = await reloadConfig();
+  } catch {
+    config = { ...config };
+  }
+  config.shippingEnabled = false; // the server just refused ship: trust that over any stale read
+  setupDelivery();
+  renderTotals();
+}
+
 function addressFromForm() {
   const v = (id) => $(id).value.trim();
   const a = { name: v('name'), line1: v('line1'), city: v('city'), region: v('region'), postalCode: v('postal'), country: v('country') };
@@ -279,6 +293,14 @@ form.addEventListener('submit', async (e) => {
       // Refused before any order or payment modal exists. Send them to the cart, where the line is flagged.
       locked = true;
       location.replace('/label/cart/');
+      return;
+    }
+    if (err.code === 'shipping_unavailable') {
+      // Toggle flipped mid session: no order or payment modal exists. Re-read the config and fall back to pickup.
+      await refreshShipping();
+      showError(errorCopy(err));
+      payBtn.disabled = false;
+      payBtn.textContent = 'Pay';
       return;
     }
     if (err.code === 'shop_closed') {
