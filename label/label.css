@@ -253,3 +253,5 @@ footer .wm{display:block}
  footer ul{gap:0 24px}
  footer ul a{display:inline-block;padding:14px 0}
 }
+.story-link{margin:1rem 0 0}
+.story-link a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px;display:inline-block;padding:.4rem 0}

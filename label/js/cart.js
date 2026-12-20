@@ -22,9 +22,20 @@ function write(k, v) {
 export function getCart() {
   const raw = read(KEY, []);
   if (!Array.isArray(raw)) return [];
-  return raw.filter(
+  const items = raw.filter(
     (i) => i && typeof i.productId === 'string' && typeof i.variantId === 'string' && Number.isInteger(i.qty) && i.qty > 0,
   );
+  // Carts saved before the rename: made-hood is now 111-hood; merge duplicates.
+  const out = [];
+  for (const i of items) {
+    const old = i.productId === 'made-hood';
+    const variantId = i.variantId.startsWith('made-hood:') ? '111-hood:' + i.variantId.slice(10) : i.variantId;
+    const next = old ? { ...i, productId: '111-hood', variantId } : variantId !== i.variantId ? { ...i, variantId } : i;
+    const hit = out.find((o) => o.variantId === next.variantId);
+    if (hit) hit.qty += next.qty;
+    else out.push(next);
+  }
+  return out;
 }
 
 function save(items) {
