@@ -83,8 +83,8 @@
       }
     },
     {
-      "id": "made-hood",
-      "name": "Made Hood",
+      "id": "111-hood",
+      "name": "111 Hood",
       "price_cents": 15000,
       "sizes": [
         "S",
@@ -99,19 +99,29 @@
           "swatch": "#000000",
           "images": [
             {
-              "src": "assets/made-hood-black-front.jpg",
+              "src": "assets/111-hood-black-front-111.jpg",
               "label": "Product photo",
-              "alt": "Made Hood in black, front"
+              "alt": "111 Hood in black, front, with the tri apex on the chest and 111 on the lower left sleeve just above the cuff"
             },
             {
-              "src": "assets/made-hood-black-back.jpg",
-              "label": "Product photo",
-              "alt": "Made Hood in black, back"
+              "src": "assets/111-hood-black-concept-v11.jpg",
+              "label": "Concept render",
+              "alt": "Concept render of the 111 Hood in black, three quarter view, with the tri apex on the chest and 111 on the lower left sleeve just above the cuff"
             },
             {
-              "src": "assets/made-hood-worn.jpg",
+              "src": "assets/111-hood-black-back.jpg",
               "label": "Product photo",
-              "alt": "Made Hood in black and off white, worn"
+              "alt": "111 Hood in black, back, with the KALOS wordmark low on the back"
+            },
+            {
+              "src": "assets/111-hood-black-side.jpg",
+              "label": "Product photo",
+              "alt": "111 Hood in black, side view, with 111 on the lower left sleeve just above the cuff"
+            },
+            {
+              "src": "assets/111-hood-neck-label.jpg",
+              "label": "Product photo",
+              "alt": "111 Hood neck label: KALOS, size S, care symbols, 100% Cotton"
             }
           ]
         },
@@ -121,35 +131,40 @@
           "swatch": "#efece4",
           "images": [
             {
-              "src": "assets/made-hood-off-white-front.jpg",
+              "src": "assets/111-hood-off-white-front-111.jpg",
               "label": "Product photo",
-              "alt": "Made Hood in off white, front"
+              "alt": "111 Hood in off white, front, with the tri apex on the chest and 111 on the lower left sleeve just above the cuff"
             },
             {
-              "src": "assets/made-hood-off-white-back.jpg",
+              "src": "assets/111-hood-off-white-back.jpg",
               "label": "Product photo",
-              "alt": "Made Hood in off white, back"
+              "alt": "111 Hood in off white, back, with the KALOS wordmark low on the back"
             },
             {
-              "src": "assets/made-hood-worn.jpg",
+              "src": "assets/111-hood-off-white-side.jpg",
               "label": "Product photo",
-              "alt": "Made Hood in black and off white, worn"
+              "alt": "111 Hood in off white, side view, with 111 on the lower left sleeve just above the cuff"
+            },
+            {
+              "src": "assets/111-hood-off-white-neck-label.jpg",
+              "label": "Product photo",
+              "alt": "111 Hood off white neck label: KALOS, size S, care symbols, 100% Cotton"
             }
           ]
         }
       ],
       "active": true,
       "kicker": "Pullover",
-      "lede": "One mark on the chest. One name on the back.",
+      "lede": "A small dry brush tri apex on the chest. The KALOS wordmark low on the back. On the left sleeve, just above the cuff, 111.",
       "base": {
         "brand": "AS Colour",
         "style": "5151 Made Hood"
       },
       "details": [
         "Pullover hood, kangaroo pocket, no drawcord",
-        "Small dry brush tri apex at the left chest in a contrasting colour",
+        "Small dry brush tri apex at the left chest",
         "Original KALOS wordmark low on the back",
-        "Plain sleeves"
+        "111 stitched on the lower left sleeve, just above the cuff"
       ],
       "fabric": "100% cotton French terry, 14.7 oz, about 500 GSM. Relaxed fit, dropped shoulders, inset sleeves, self lined hood, 2x2 rib hem and cuffs. Preshrunk.",
       "care": "Machine wash cold with like colours. No bleach, no tumble dry, no dry clean. Do not iron the print. Line dry in shade.",
