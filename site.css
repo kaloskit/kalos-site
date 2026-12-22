@@ -188,6 +188,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--copper-deep); o
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 60% 40%;
 }
+.slide-photo-studio {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 58%;
+}
 
 .slider-controls { position: absolute; left: 56px; bottom: 44px; z-index: 5; display: flex; align-items: center; gap: 20px; }
 .slider-dots { display: flex; gap: 10px; }
@@ -206,6 +210,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--copper-deep); o
 @media (max-width: 900px) {
   .slider { min-height: auto; }
   .slide-visual img { object-fit: cover !important; object-position: 50% 18% !important; transform: none !important; }
+  .slide-visual img.slide-photo-studio { object-position: 50% 55% !important; }
   .slide { position: relative; display: none; }
   .slide.active { display: block; }
   .slide-visual { position: relative; height: 82vh; min-height: 560px; }
@@ -569,3 +574,15 @@ main { display: block; }
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 1000; background: var(--graphite); color: var(--bone); padding: 10px 16px; border-radius: 4px; font-size: 14px; text-decoration: none; }
 .skip-link:focus { top: 12px; }
 .footer-link + .footer-col-title { margin-top: 28px; }
+.facts-table { width: 100%; border-collapse: collapse; margin-top: 36px; }
+.facts-table th, .facts-table td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
+.facts-table th { width: 220px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); font-weight: 400; }
+.facts-table td { color: #4a4f52; }
+.facts-table a { color: inherit; }
+.section--contrast .facts-table th { color: var(--ash); }
+.section--contrast .facts-table td { color: var(--bone); }
+.section--contrast .facts-table th, .section--contrast .facts-table td { border-bottom-color: rgba(232,230,225,.14); }
+@media (max-width: 700px) {
+  .facts-table th, .facts-table td { display: block; width: 100%; padding: 8px 0; }
+  .facts-table th { padding-top: 16px; border-bottom: none; }
+}
